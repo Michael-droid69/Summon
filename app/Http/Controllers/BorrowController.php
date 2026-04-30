@@ -26,7 +26,7 @@ class BorrowController extends Controller
     // Mark item as borrowed
     $item->update(['status' => 'borrowed']);
 
-    return redirect()->route('user.dashboard')
+    return redirect()->route('dashboard')
         ->with('success', 'Item borrowed successfully.');
 }
 
@@ -45,7 +45,7 @@ public function return(Borrow $borrow)
 
     $borrow->item->update(['status' => 'available']);
 
-    return redirect()->route('user.dashboard')
+    return redirect()->route('dashboard')
         ->with('success', 'Item returned.');
 }
 }

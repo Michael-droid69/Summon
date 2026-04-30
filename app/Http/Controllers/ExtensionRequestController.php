@@ -8,6 +8,11 @@ use App\Models\ExtensionRequest;
 
 class ExtensionRequestController extends Controller
 {
+    public function show(Borrow $borrow)
+{
+    if ($borrow->user_id !== auth()->id()) abort(403);
+    return view('user.extension-form', compact('borrow'));
+}
 public function store(Request $request, Borrow $borrow)
 {
     // Only the borrow owner can request extension

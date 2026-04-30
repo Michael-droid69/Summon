@@ -34,9 +34,10 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/borrow/{item}', [BorrowController::class, 'store'])->name('borrow.store');
     Route::post('/return/{borrow}', [BorrowController::class, 'return'])->name('borrow.return');
 
-    // Extension requests
-    Route::post('/extension/{borrow}', [ExtensionRequestController::class, 'store'])
-        ->name('extension.store');
+    Route::get('/extension/{borrow}',  [ExtensionRequestController::class, 'show'])->name('extension.show');
+Route::post('/extension/{borrow}', [ExtensionRequestController::class, 'store'])->name('extension.store');
+    // Route::post('/extension/{borrow}', [ExtensionRequestController::class, 'store'])
+    //     ->name('extension.store');
 });
 
 // -----------------------------------------------

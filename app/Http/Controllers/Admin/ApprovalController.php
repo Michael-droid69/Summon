@@ -25,7 +25,7 @@ public function approve(ExtensionRequest $extensionRequest)
 
     // Push the due date forward by the requested days
     $borrow->update([
-        'due_date' => $borrow->due_date->addDays($extensionRequest->requested_days),
+        'due_date' => \Carbon\Carbon::parse($borrow->getRawOriginal('due_date'))->addDays((int) $extensionRequest->requested_days),
     ]);
 
     $extensionRequest->update(['status' => 'approved']);
